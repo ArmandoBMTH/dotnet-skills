@@ -1,0 +1,12 @@
+{
+  "name": "dotnet-skills",
+  "displayName": ".NET Backend Skills",
+  "version": "1.0.0",
+  "description": "Agent Skills for designing, writing, reviewing and testing .NET 10 / C# 14 backend services: clean architecture, result pattern, EF Core, security, resilience, observability, testing and more.",
+  "author": {
+    "name": "ArmandoBMTH",
+    "url": "https://github.com/ArmandoBMTH"
+  },
+  "repository": "https://github.com/ArmandoBMTH/dotnet-skills",
+  "keywords": ["dotnet", "csharp", "aspnetcore", "efcore", "clean-architecture", "backend"]
+}
