@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The module's business model: aggregates, value objects, domain events, rules, repository interfaces. Only the
+       SharedKernel; no framework. -->
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\SharedKernel\EnterprisePlatform.SharedKernel\EnterprisePlatform.SharedKernel.csproj" />
+  </ItemGroup>
+
+</Project>

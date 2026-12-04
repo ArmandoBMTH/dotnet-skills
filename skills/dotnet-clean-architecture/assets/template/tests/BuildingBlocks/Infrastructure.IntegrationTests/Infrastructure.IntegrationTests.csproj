@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The outbox and inbox against PostgreSQL in a container (Docker required). -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>EnterprisePlatform.BuildingBlocks.Infrastructure.IntegrationTests</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" />
+    <PackageReference Include="Testcontainers.PostgreSql" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\src\BuildingBlocks\EnterprisePlatform.BuildingBlocks.Infrastructure\EnterprisePlatform.BuildingBlocks.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+    <Using Include="EnterprisePlatform.SharedKernel.Abstractions" />
+    <Using Include="EnterprisePlatform.SharedKernel.Results" />
+  </ItemGroup>
+
+</Project>

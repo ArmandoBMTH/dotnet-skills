@@ -1,0 +1,7 @@
+^[[:space:]]*co-authored-by:.*(claude|anthropic|openai|chatgpt|copilot|gemini|cursor|codex)
+^[[:space:]]*co-authored-by:.*noreply@anthropic\.com
+^[[:space:]]*claude-session:
+^[[:space:]]*(🤖[[:space:]]*)?generated (with|by|using) \[?(claude|claude code|ai)
+^[[:space:]]*🤖[[:space:]]*$
+claude\.com/claude-code
+claude\.ai/code/session

@@ -1,0 +1,10 @@
+co-authored-by:.*(claude|anthropic|openai|chatgpt|copilot|gemini|cursor|codex)
+noreply@anthropic\.com
+claude-session:
+generated (with|by|using) \[?(claude|ai|an ai|chatgpt|copilot)
+(written|created|authored|assisted|produced|added|modified|refactored|implemented) (by|with|using) (claude|anthropic|an ai|ai assistant|chatgpt|copilot)
+ai[- ]generated
+claude\.com/claude-code
+claude\.ai/code
+claude code
+🤖

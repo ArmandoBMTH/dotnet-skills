@@ -1,0 +1,9 @@
+global using EnterprisePlatform.BuildingBlocks.Application.Abstractions.Messaging;
+global using EnterprisePlatform.BuildingBlocks.Presentation.Http.Abstractions;
+global using EnterprisePlatform.BuildingBlocks.Presentation.Http.Problems;
+global using EnterprisePlatform.BuildingBlocks.Presentation.Http.Routing;
+global using EnterprisePlatform.BuildingBlocks.Presentation.Http.Versioning;
+global using EnterprisePlatform.SharedKernel.Results;
+global using Microsoft.AspNetCore.Builder;
+global using Microsoft.AspNetCore.Http.HttpResults;
+global using Microsoft.AspNetCore.Routing;

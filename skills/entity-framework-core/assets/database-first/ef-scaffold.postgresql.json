@@ -1,0 +1,17 @@
+{
+  "connection": "Name=ConnectionStrings:Legacy",
+  "provider": "Npgsql.EntityFrameworkCore.PostgreSQL",
+  "project": "src/MyApp.Legacy.Data/MyApp.Legacy.Data.csproj",
+  "startupProject": "src/MyApp.Api/MyApp.Api.csproj",
+  "context": "LegacyDbContext",
+  "contextDir": ".",
+  "contextNamespace": "MyApp.Legacy.Data",
+  "outputDir": "Entities",
+  "namespace": "MyApp.Legacy.Data.Entities",
+  "dataAnnotations": false,
+  "noPluralize": false,
+  "useDatabaseNames": false,
+  "schemas": ["public"],
+  "tables": [],
+  "framework": null
+}

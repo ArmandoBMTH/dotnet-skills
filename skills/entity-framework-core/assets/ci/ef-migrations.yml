@@ -1,0 +1,56 @@
+# GitHub Actions: validates migrations on every PR and publishes a bundle for deployment.
+# Adjust paths, project and context. The production connection string NEVER goes here:
+# the bundle receives it in the deployment step from an environment secret.
+name: ef-migrations
+
+on:
+  pull_request:
+    paths: ["src/**/*.cs", "src/**/*.csproj"]
+  push:
+    branches: [main]
+
+# Least privilege for the workflow token: this job only reads the repository.
+permissions:
+  contents: read
+
+jobs:
+  migrations:
+    runs-on: ubuntu-latest
+    env:
+      PROJECT: src/MyApp.Data/MyApp.Data.csproj
+      STARTUP: src/MyApp.Api/MyApp.Api.csproj
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+      - run: dotnet tool restore           # dotnet-ef pinned in dotnet-tools.json.
+
+      - name: Fail if there are model changes without a migration
+        run: dotnet ef migrations has-pending-model-changes --project "$PROJECT" --startup-project "$STARTUP"
+
+      - name: Idempotent script for review
+        run: dotnet ef migrations script --idempotent --output artifacts/migrations.sql --project "$PROJECT" --startup-project "$STARTUP"
+
+      - name: Schema review (text limits, types, FK indexes, key size)
+        run: >
+          bash .claude/skills/entity-framework-core/scripts/review-schema.sh
+          --project "$PROJECT" --startup-project "$STARTUP"
+
+      - name: Migrations bundle (linux-x64, self-contained)
+        if: github.ref == 'refs/heads/main'
+        run: >
+          dotnet ef migrations bundle --self-contained --target-runtime linux-x64 --force
+          --output artifacts/efbundle --project "$PROJECT" --startup-project "$STARTUP"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ef-migrations
+          path: artifacts/
+
+# Deployment (another job or pipeline, with approval, on a runner that is not shared): map the
+# secret to an environment variable instead of expanding ${{ }} inside the script, so its value
+# never becomes part of the script text:
+#   env:
+#     DB_CONNECTION: ${{ secrets.DB_CONNECTION }}
+#   run: ./efbundle --connection "$DB_CONNECTION"

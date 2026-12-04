@@ -1,0 +1,35 @@
+<Project>
+  <!-- Security baseline for every project in the solution (.NET 10).
+       Place it at the repository root. If the root already has one (for example the
+       csharp-coding-standards configuration), merge these properties into it instead of
+       replacing it. Mitigates OWASP A02, A03 and A08 at build time. -->
+  <PropertyGroup>
+    <!-- Nullable reduces null reference errors (CWE-476). -->
+    <Nullable>enable</Nullable>
+
+    <!-- Analyzers: recommended + every rule in the Security category. -->
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <AnalysisModeSecurity>All</AnalysisModeSecurity>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+
+    <!-- A03 Software Supply Chain: vulnerability audit (net10.0 already uses 'all' by default). -->
+    <NuGetAudit>true</NuGetAudit>
+    <NuGetAuditMode>all</NuGetAuditMode>
+    <NuGetAuditLevel>low</NuGetAuditLevel>
+
+    <!-- Reproducible restore: lock file with package hashes. -->
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <RestoreLockedMode Condition="'$(CI)' == 'true'">true</RestoreLockedMode>
+
+    <!-- Deterministic and traceable build. -->
+    <Deterministic>true</Deterministic>
+    <ContinuousIntegrationBuild Condition="'$(CI)' == 'true'">true</ContinuousIntegrationBuild>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <!-- High and critical vulnerabilities, and the security rules, break the build. Merged with the
+         csharp-coding-standards props (TreatWarningsAsErrors), low and moderate advisories (NU1901, NU1902) break it too:
+         keep them as warnings there with <WarningsNotAsErrors>NU1901;NU1902</WarningsNotAsErrors> if that is not wanted. -->
+    <WarningsAsErrors>$(WarningsAsErrors);NU1903;NU1904;EF1003;CA2100;CA2300;CA2301;CA2326;CA2327;CA5350;CA5351;CA5364;CA5379;CA5387;CA5394</WarningsAsErrors>
+  </PropertyGroup>
+</Project>

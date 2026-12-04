@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The module's composition root: the only project of the module the host references. Its namespace is the module's
+       root (Module is a reserved word in Visual Basic, CA1716). -->
+  <PropertyGroup>
+    <RootNamespace>EnterprisePlatform.Modules.ModuleTemplate</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\EnterprisePlatform.Modules.ModuleTemplate.Infrastructure\EnterprisePlatform.Modules.ModuleTemplate.Infrastructure.csproj" />
+    <ProjectReference Include="..\EnterprisePlatform.Modules.ModuleTemplate.Presentation\EnterprisePlatform.Modules.ModuleTemplate.Presentation.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- What other modules may use: the public API (in-process calls) and versioned integration events. Stable, small,
+       free of domain types; it references only the application building block for IIntegrationEvent and Result. -->
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\BuildingBlocks\EnterprisePlatform.BuildingBlocks.Application\EnterprisePlatform.BuildingBlocks.Application.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,135 @@
+# Measuring with BenchmarkDotNet and diagnostic tools
+
+## Contents
+- [Rules for a valid measurement](#rules-for-a-valid-measurement)
+- [Create the project](#create-the-project)
+- [Anatomy of a benchmark](#anatomy-of-a-benchmark)
+- [Run](#run)
+- [Read the results](#read-the-results)
+- [Verify the complexity empirically](#verify-the-complexity-empirically)
+- [Diagnostics in real applications](#diagnostics-in-real-applications)
+
+## Rules for a valid measurement
+
+1. Build in **Release** and run without a debugger (BenchmarkDotNet validates this and warns you).
+2. Always compare against a baseline (`Baseline = true`).
+3. Use **several input sizes** (`[Params]`) to see the curve, not a single point.
+4. Prepare the data in `[GlobalSetup]`, never inside the measured method.
+5. Return the result of the measured method so the JIT does not eliminate the work (*dead code elimination*).
+6. Use realistic data and a fixed seed (`new Random(42)`) so runs are comparable.
+7. Enable `[MemoryDiagnoser]`: the `Allocated` column is as important as `Mean`.
+8. If you mutate the data (e.g. sorting in place), restore it in `[IterationSetup]` or copy it in the
+   measured method and measure the copy separately.
+
+## Create the project
+
+```bash
+bash ${CLAUDE_SKILL_DIR}/scripts/new-benchmark.sh ./benchmarks/MyAlgo.Benchmarks MyAlgo.Benchmarks
+```
+
+The script copies [../assets/benchmark-template/](../assets/benchmark-template/) (BenchmarkDotNet
+0.15.8, `net10.0`). To reference the code of the real project:
+
+```bash
+dotnet add ./benchmarks/MyAlgo.Benchmarks reference ./src/MyApp.Core/MyApp.Core.csproj
+```
+
+## Anatomy of a benchmark
+
+```csharp
+[MemoryDiagnoser]
+[HideColumns("Error", "StdDev", "RatioSD")]
+public class DuplicateDetectionBenchmarks
+{
+    private int[] _data = [];
+
+    // The O(n²) baseline limits N; see below.
+    [Params(100, 1_000, 10_000)]
+    public int N { get; set; }
+
+    [GlobalSetup]
+    public void Setup()
+    {
+        // A fixed seed, not security related: CA5394 is an error under the dotnet-owasp-security baseline.
+#pragma warning disable CA5394
+        var random = new Random(42);
+        _data = Enumerable.Range(0, N).Select(_ => random.Next()).ToArray();
+#pragma warning restore CA5394
+    }
+
+    [Benchmark(Baseline = true)]
+    public bool NestedLoops() => DuplicateDetector.HasDuplicateQuadratic(_data);
+
+    [Benchmark]
+    public bool HashSetScan() => DuplicateDetector.HasDuplicateHashSet(_data);
+}
+```
+
+With O(n²) algorithms, limit N (e.g. ≤ 50,000) or the benchmark will take hours. To measure
+only the O(n) variant at larger sizes (1,000,000), move it to a separate benchmark class.
+
+## Run
+
+```bash
+# All benchmarks.
+dotnet run -c Release --project <path> -- --filter '*'
+
+# Quickly validate that everything builds and runs (no reliable results).
+dotnet run -c Release --project <path> -- --filter '*' --job dry
+
+# Short run for iterating.
+dotnet run -c Release --project <path> -- --filter '*Duplicate*' --job short
+
+# Measure with Server GC (the default in ASP.NET Core) instead of Workstation GC.
+dotnet run -c Release --project <path> -- --filter '*' --envVars DOTNET_gcServer:1
+```
+
+The results are written to `BenchmarkDotNet.Artifacts/results/` (Markdown, CSV, HTML).
+
+## Read the results
+
+| Column | Meaning | What to look for |
+|---|---|---|
+| `Mean` | Average time per operation | Compare with the baseline |
+| `Ratio` | Ratio against the baseline | < 1 is better |
+| `Allocated` | Bytes allocated on the heap per operation | `-` or 0 B in hot paths |
+| `Gen0`/`Gen1`/`Gen2` | Collections per 1,000 operations | Gen2 > 0 indicates long-lived objects or the LOH |
+| `Error`/`StdDev` | Dispersion | If it is high, repeat with `--job medium`/`long` |
+
+Report numbers with their unit and input size: "N = 10,000: 12.3 µs → 45.6 ns, 40 KB → 0 B".
+
+## Verify the complexity empirically
+
+With `[Params]` in a geometric progression (×10), compare how `Mean` grows:
+
+| When N grows ×10, the time… | The observed complexity is approx. |
+|---|---|
+| does not change | O(1) |
+| increases by an almost constant amount (≈ log₂ 10 ≈ 3.3 more steps) | O(log n) |
+| ×10 | O(n) |
+| ×12–13 | O(n log n) |
+| ×100 | O(n²) |
+
+If what you measure does not match the theory, investigate: cache effects (the data no longer
+fits in L2/L3), resizes, the GC, or a wrong assumption in the analysis.
+
+## Diagnostics in real applications
+
+Global tools (`dotnet tool install --global <tool>`):
+
+| Tool | Use |
+|---|---|
+| `dotnet-counters monitor -p <pid>` | Live CPU, allocation rate, heap sizes, collections per generation |
+| `dotnet-trace collect -p <pid>` | CPU trace (samples) and GC events; open in PerfView, Visual Studio or speedscope |
+| `dotnet-gcdump collect -p <pid>` | Which types occupy the heap (leaks, growing caches) |
+| `dotnet-dump` | Full dump for post-mortem analysis |
+
+Additional BenchmarkDotNet diagnosers:
+
+| Attribute | Purpose |
+|---|---|
+| `[MemoryDiagnoser]` | Allocations and collections |
+| `[DisassemblyDiagnoser]` | Assembly code generated by the JIT (inlining, bounds checks) |
+| `[ThreadingDiagnoser]` | Lock contention and thread pool work items |
+| `[ExceptionDiagnoser]` | Exceptions thrown per operation |
+| `[EventPipeProfiler(EventPipeProfile.CpuSampling)]` | CPU trace of the benchmark (cross-platform) |

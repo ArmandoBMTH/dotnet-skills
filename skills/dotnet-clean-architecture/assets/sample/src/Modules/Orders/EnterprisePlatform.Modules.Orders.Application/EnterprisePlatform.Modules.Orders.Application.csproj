@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The module's use cases: commands, queries, handlers, validators, event handlers and the public API implementation.
+       It may use other modules' Contracts, never their other projects. -->
+  <ItemGroup>
+    <PackageReference Include="Scrutor" />
+  </ItemGroup>
+
+  <!-- Handlers are internal; the module's unit tests call them directly. -->
+  <ItemGroup>
+    <InternalsVisibleTo Include="Orders.Application.UnitTests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\BuildingBlocks\EnterprisePlatform.BuildingBlocks.Application\EnterprisePlatform.BuildingBlocks.Application.csproj" />
+    <ProjectReference Include="..\EnterprisePlatform.Modules.Orders.Domain\EnterprisePlatform.Modules.Orders.Domain.csproj" />
+    <ProjectReference Include="..\EnterprisePlatform.Modules.Orders.Contracts\EnterprisePlatform.Modules.Orders.Contracts.csproj" />
+    <!-- Another module: its Contracts only (the catalog's public API for prices). -->
+    <ProjectReference Include="..\..\Catalog\EnterprisePlatform.Modules.Catalog.Contracts\EnterprisePlatform.Modules.Catalog.Contracts.csproj" />
+  </ItemGroup>
+
+</Project>

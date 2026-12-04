@@ -1,0 +1,4 @@
+global using EnterprisePlatform.BuildingBlocks.Application.Abstractions.Identity;
+global using EnterprisePlatform.BuildingBlocks.Application.Abstractions.Messaging;
+global using EnterprisePlatform.BuildingBlocks.Application.Validation;
+global using EnterprisePlatform.SharedKernel.Results;

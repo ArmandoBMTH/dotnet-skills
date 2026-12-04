@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Pure primitives: no project references and no packages. Every other project may depend on it. -->
+
+</Project>

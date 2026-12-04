@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The whole host over HTTP on PostgreSQL in a container (Docker required): the orders journeys, including the
+       catalog's reaction to the orders module's events. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>EnterprisePlatform.Modules.Orders.Presentation.FunctionalTests</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\..\src\Host\EnterprisePlatform.Host\EnterprisePlatform.Host.csproj" />
+    <ProjectReference Include="..\..\..\Testing\Testing.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+</Project>

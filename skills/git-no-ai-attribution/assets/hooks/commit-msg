@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+# Git commit-msg hook: removes AI attribution trailers and footers from every commit message.
+# Self-contained: copy to "$(git rev-parse --git-path hooks)/commit-msg" and make it executable.
+set -euo pipefail
+export LC_ALL=C
+
+msg_file="$1"
+tmp="$(mktemp)"
+trap 'rm -f "$tmp"' EXIT
+
+{ grep -v -i -E \
+    -e '^[[:space:]]*co-authored-by:.*(claude|anthropic|openai|chatgpt|copilot|gemini|cursor|codex)' \
+    -e '^[[:space:]]*co-authored-by:.*noreply@anthropic\.com' \
+    -e '^[[:space:]]*claude-session:' \
+    -e '^[[:space:]]*(🤖[[:space:]]*)?generated (with|by|using) \[?(claude|claude code|ai)' \
+    -e '^[[:space:]]*🤖[[:space:]]*$' \
+    -e 'claude\.com/claude-code' \
+    -e 'claude\.ai/code/session' \
+    "$msg_file" || true; } |
+awk '
+  /^[[:space:]]*$/ { blank++; next }
+  { while (blank > 0) { print ""; blank-- } print }
+' > "$tmp"
+
+if [ ! -s "$tmp" ]; then
+  echo "commit-msg: the message is empty after removing the AI attribution." >&2
+  exit 1
+fi
+cat "$tmp" > "$msg_file"

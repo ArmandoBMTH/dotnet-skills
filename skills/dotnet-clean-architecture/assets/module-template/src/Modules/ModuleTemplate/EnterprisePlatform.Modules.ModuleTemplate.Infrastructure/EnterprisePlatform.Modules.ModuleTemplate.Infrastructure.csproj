@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The module's adapters: its context and schema, repositories, readers, outbox, integrations with other systems. -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\BuildingBlocks\EnterprisePlatform.BuildingBlocks.Infrastructure\EnterprisePlatform.BuildingBlocks.Infrastructure.csproj" />
+    <ProjectReference Include="..\EnterprisePlatform.Modules.ModuleTemplate.Application\EnterprisePlatform.Modules.ModuleTemplate.Application.csproj" />
+  </ItemGroup>
+
+</Project>

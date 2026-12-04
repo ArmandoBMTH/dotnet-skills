@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- How the outside world reaches this module: HTTP endpoints per version and audience, gRPC services, message
+       consumers, real-time hubs and MCP tools. It talks to the application layer through the dispatcher. -->
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\BuildingBlocks\EnterprisePlatform.BuildingBlocks.Presentation\EnterprisePlatform.BuildingBlocks.Presentation.csproj" />
+    <ProjectReference Include="..\EnterprisePlatform.Modules.ModuleTemplate.Application\EnterprisePlatform.Modules.ModuleTemplate.Application.csproj" />
+  </ItemGroup>
+
+</Project>

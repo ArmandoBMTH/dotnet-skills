@@ -1,0 +1,18 @@
+# macOS
+.DS_Store
+
+# .NET build outputs
+bin/
+obj/
+TestResults/
+*.user
+*.suo
+.vs/
+
+# Python
+__pycache__/
+*.pyc
+
+# Editors
+.idea/
+.vscode/

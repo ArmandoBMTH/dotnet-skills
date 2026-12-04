@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <!-- The composition root: it references the BuildingBlocks it wires and each module's Module project, never a module's
+       layers. -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" />
+    <!-- The EF Core tools (dotnet ef) run each module's design-time factory with the host as startup project. -->
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\BuildingBlocks\EnterprisePlatform.BuildingBlocks.Infrastructure\EnterprisePlatform.BuildingBlocks.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\BuildingBlocks\EnterprisePlatform.BuildingBlocks.Presentation\EnterprisePlatform.BuildingBlocks.Presentation.csproj" />
+    <!-- modules:begin -->
+    <!-- modules:end -->
+  </ItemGroup>
+
+</Project>

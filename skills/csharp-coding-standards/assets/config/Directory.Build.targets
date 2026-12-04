@@ -1,0 +1,11 @@
+<Project>
+  <!--
+    Imported after the project file and its NuGet packages, so the test properties are known here.
+    Microsoft.NET.Test.Sdk sets IsTestProject; Microsoft.Testing.Platform runners (for example
+    xunit.v3) set IsTestingPlatformApplication instead. Projects named *.Tests are also covered.
+    Test method names use underscores (Method_Scenario_ExpectedBehavior) and test classes need no XML docs.
+  -->
+  <PropertyGroup Condition="'$(IsTestProject)' == 'true' Or '$(IsTestingPlatformApplication)' == 'true' Or $(MSBuildProjectName.EndsWith('.Tests'))">
+    <NoWarn>$(NoWarn);CA1707;CS1591</NoWarn>
+  </PropertyGroup>
+</Project>

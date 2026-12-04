@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Book a room</title>
+</head>
+<body>
+  <main>
+    <h1>Book a room</h1>
+    <form id="booking-form">
+      <label for="room">Room</label>
+      <input id="room" name="room" required>
+      <label for="slot">Slot start (UTC)</label>
+      <input id="slot" name="slot" type="datetime-local" required>
+      <button type="submit">Book</button>
+    </form>
+    <p role="status" id="result"></p>
+  </main>
+  <script>
+    document.getElementById("booking-form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const result = document.getElementById("result");
+      const response = await fetch("/api/bookings", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          roomId: document.getElementById("room").value,
+          slotStart: document.getElementById("slot").value + ":00Z"
+        })
+      });
+      const body = await response.json();
+      result.textContent = response.ok ? `Booked for ${body.slotStart}` : (body.detail ?? body.title);
+    });
+  </script>
+</body>
+</html>
