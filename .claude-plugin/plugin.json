@@ -8,5 +8,6 @@
     "url": "https://github.com/ArmandoBMTH"
   },
   "repository": "https://github.com/ArmandoBMTH/dotnet-skills",
+  "license": "MIT",
   "keywords": ["dotnet", "csharp", "aspnetcore", "efcore", "clean-architecture", "backend"]
 }

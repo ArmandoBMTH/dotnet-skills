@@ -296,3 +296,7 @@ bash $SKILLS/dotnet-owasp-security/scripts/security-scan.sh ./src
    `.claude-plugin/plugin.json` when a release changes behavior.
 5. Commit with a [Conventional Commits](https://www.conventionalcommits.org/) message, for example
    `feat(dotnet-testing): add Respawn reset helper`.
+
+## License
+
+[MIT](LICENSE).
